@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوق زمان الخير المركزي - الكويت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E0001A;
+    --red-deep: #B5001A;
+    --red-glow: #FF2040;
+    --yellow: #FFD700;
+    --yellow-light: #FFF176;
+    --yellow-deep: #F0B800;
+    --white: #FFFFFF;
+    --cream: #FFFDF0;
+    --dark: #1a0a00;
+    --text-dark: #2d1200;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(224,0,26,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid var(--yellow);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    box-shadow: 0 4px 30px rgba(224,0,26,0.5);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    animation: pulse-logo 2s infinite;
+  }
+
+  @keyframes pulse-logo {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.6); }
+    50% { box-shadow: 0 0 0 10px rgba(255,215,0,0); }
+  }
+
+  .nav-logo-text {
+    color: var(--yellow);
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: 0;
+    width: 0; height: 2px;
+    background: var(--yellow);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 68px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(224,0,26,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 70%, rgba(255,215,0,0.12) 0%, transparent 60%),
+      linear-gradient(160deg, #fff8e1 0%, #fff3e0 40%, #ffeaea 100%);
+  }
+
+  /* Diagonal stripe pattern */
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 30px,
+      rgba(224,0,26,0.03) 30px,
+      rgba(224,0,26,0.03) 60px
+    );
+  }
+
+  /* Floating shapes */
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.07;
+    animation: float 8s ease-in-out infinite;
+  }
+  .shape-1 { width:400px; height:400px; background:var(--red); top:-100px; right:-100px; animation-delay:0s; }
+  .shape-2 { width:300px; height:300px; background:var(--yellow); bottom:-80px; left:-80px; animation-delay:2s; }
+  .shape-3 { width:200px; height:200px; background:var(--red); bottom:200px; right:10%; animation-delay:4s; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(10deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: var(--yellow);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 20px rgba(224,0,26,0.4);
+    animation: fadeInDown 0.8s ease both;
+    letter-spacing: 1px;
+  }
+
+  .badge-dot {
+    width: 8px; height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    animation: blink 1.2s infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    animation: fadeInUp 0.9s 0.2s ease both;
+  }
+
+  .hero-title .line1 { color: var(--red); display: block; }
+  .hero-title .line2 {
+    color: var(--dark);
+    display: block;
+    font-size: 0.6em;
+    letter-spacing: 3px;
+  }
+  .hero-title .line3 {
+    color: var(--yellow-deep);
+    display: block;
+    font-size: 0.45em;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: #6b3a1f;
+    max-width: 600px;
+    margin: 1.5rem auto 2.5rem;
+    line-height: 1.8;
+    font-weight: 500;
+    animation: fadeInUp 1s 0.4s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 1s 0.6s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red), var(--red-deep));
+    color: var(--white);
+    padding: 14px 36px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    box-shadow: 0 6px 25px rgba(224,0,26,0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(224,0,26,0.6);
+    background: linear-gradient(135deg, var(--red-glow), var(--red));
+  }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+    color: var(--dark);
+    padding: 14px 36px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    box-shadow: 0 6px 25px rgba(255,215,0,0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255,215,0,0.6);
+  }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: fadeIn 2s 1.5s ease both;
+    cursor: pointer;
+  }
+
+  .scroll-hint span {
+    font-size: 0.75rem;
+    color: var(--red);
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  .scroll-arrow {
+    width: 24px; height: 24px;
+    border-right: 3px solid var(--red);
+    border-bottom: 3px solid var(--red);
+    transform: rotate(45deg);
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(8px)} }
+
+  /* ===== OFFERS TICKER ===== */
+  .ticker-wrap {
+    background: linear-gradient(90deg, var(--red) 0%, var(--red-deep) 100%);
+    padding: 12px 0;
+    overflow: hidden;
+    border-top: 3px solid var(--yellow);
+    border-bottom: 3px solid var(--yellow);
+    position: relative;
+  }
+
+  .ticker-wrap::before, .ticker-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 80px;
+    z-index: 2;
+  }
+  .ticker-wrap::before { left: 0; background: linear-gradient(90deg, var(--red), transparent); }
+  .ticker-wrap::after { right: 0; background: linear-gradient(-90deg, var(--red), transparent); }
+
+  .ticker {
+    display: flex;
+    gap: 0;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 30px;
+    color: var(--yellow);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+  }
+
+  .ticker-item .star { color: var(--yellow-light); font-size: 1rem; }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 90px 2rem; }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(224,0,26,0.1);
+    color: var(--red);
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    border: 1px solid rgba(224,0,26,0.2);
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .section-title span { color: var(--red); }
+
+  .section-desc {
+    color: #7a4020;
+    font-size: 1rem;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .divider {
+    width: 80px; height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--yellow));
+    border-radius: 4px;
+    margin: 16px auto 0;
+  }
+
+  /* ===== WHY US ===== */
+  #why {
+    background: linear-gradient(160deg, #fff8e1 0%, #fff3f3 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #why::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(224,0,26,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--yellow));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: right;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(224,0,26,0.15);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(224,0,26,0.15);
+  }
+
+  .feature-card:hover::before { transform: scaleX(1); transform-origin: left; }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+
+  .feature-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .feature-text {
+    font-size: 0.88rem;
+    color: #7a4020;
+    line-height: 1.7;
+  }
+
+  /* ===== CATEGORIES ===== */
+  #categories {
+    background: var(--white);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .cat-card {
+    background: linear-gradient(135deg, #fff8e1, #ffffff);
+    border: 2px solid rgba(255,215,0,0.3);
+    border-radius: 16px;
+    padding: 24px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cat-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(224,0,26,0.08), rgba(255,215,0,0.12));
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .cat-card:hover {
+    transform: scale(1.07) translateY(-4px);
+    border-color: var(--red);
+    box-shadow: 0 12px 30px rgba(224,0,26,0.2);
+  }
+
+  .cat-card:hover::after { opacity: 1; }
+
+  .cat-icon { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+  .cat-name { font-size: 0.85rem; font-weight: 700; color: var(--dark); }
+
+  /* ===== OFFERS SECTION ===== */
+  #offers {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #offers::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 80px
+    );
+  }
+
+  #offers .section-tag { background: rgba(255,215,0,0.2); color: var(--yellow); border-color: rgba(255,215,0,0.3); }
+  #offers .section-title { color: var(--white); }
+  #offers .section-title span { color: var(--yellow); }
+  #offers .section-desc { color: rgba(255,255,255,0.8); }
+  #offers .divider { background: linear-gradient(90deg, var(--yellow), var(--white)); }
+
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .offer-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,215,0,0.35);
+    border-radius: 20px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer-card::before {
+    content: 'عرض';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 1px;
+  }
+
+  .offer-card:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border-color: var(--yellow);
+  }
+
+  .offer-icon { font-size: 3rem; display: block; margin-bottom: 14px; }
+  .offer-title { font-size: 1.15rem; font-weight: 800; color: var(--yellow); margin-bottom: 8px; }
+  .offer-text { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.7; }
+  .offer-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-top: 14px;
+    animation: pulse-offer 2s infinite;
+  }
+
+  @keyframes pulse-offer {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(255,215,0,0); }
+  }
+
+  /* ===== BRANCHES ===== */
+  #branches {
+    background: linear-gradient(160deg, #fff3e0, #fff8f8);
+    position: relative;
+  }
+
+  .branches-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 30px;
+  }
+
+  .branch-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    transition: all 0.4s;
+    border: 2px solid rgba(224,0,26,0.08);
+  }
+
+  .branch-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 60px rgba(224,0,26,0.2);
+    border-color: rgba(224,0,26,0.3);
+  }
+
+  .branch-header {
+    background: linear-gradient(135deg, var(--red), var(--red-deep));
+    padding: 28px 28px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .branch-header::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .branch-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; height: 40px;
+    background: var(--yellow);
+    color: var(--dark);
+    font-size: 1.1rem;
+    font-weight: 900;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+
+  .branch-name {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--white);
+    display: block;
+  }
+
+  .branch-subtitle {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .branch-body {
+    padding: 28px;
+  }
+
+  .branch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .branch-info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+    color: #5a2800;
+    font-weight: 600;
+  }
+
+  .branch-info-icon {
+    width: 36px; height: 36px;
+    background: rgba(224,0,26,0.08);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .branch-map-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background: linear-gradient(135deg, var(--red), var(--red-deep));
+    color: var(--white);
+    padding: 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(224,0,26,0.35);
+  }
+
+  .branch-map-btn:hover {
+    background: linear-gradient(135deg, var(--red-glow), var(--red));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(224,0,26,0.5);
+  }
+
+  /* ===== STATS ===== */
+  .stats-strip {
+    background: linear-gradient(90deg, var(--dark) 0%, #3d0e00 50%, var(--dark) 100%);
+    padding: 60px 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .stats-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 200px,
+      rgba(255,215,0,0.03) 200px,
+      rgba(255,215,0,0.03) 201px
+    );
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: 180px;
+    max-width: 220px;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20%; bottom: 20%;
+    left: 0;
+    width: 1px;
+    background: rgba(255,215,0,0.2);
+  }
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--yellow);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 600;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    padding: 60px 2rem 30px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--yellow), var(--red));
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .brand-name {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--yellow);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .footer-brand p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .footer-col h4 {
+    color: var(--yellow);
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-col ul li a:hover { color: var(--yellow); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-bottom p {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.82rem;
+  }
+
+  .footer-flags { font-size: 1.4rem; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+    .branches-wrapper { grid-template-columns: 1fr; }
+    .stat-item:not(:last-child)::after { display: none; }
+    .hero-title { font-size: 2.4rem; }
+  }
+
+  /* ===== FLOATING CTA ===== */
+  .floating-cta {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .float-btn {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .float-btn:hover { transform: scale(1.15); }
+  .float-btn-red { background: var(--red); }
+  .float-btn-yellow { background: var(--yellow); }
+
+  /* Top ribbon */
+  .top-ribbon {
+    background: var(--yellow);
+    color: var(--dark);
+    text-align: center;
+    padding: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1001;
+  }
+
+  .top-ribbon span { color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- Top ribbon -->
+<div class="top-ribbon">
+  🎉 <span>تنزيلات وعروض حصرية</span> تستمر على مدار العام — تابعونا على وسائل التواصل الاجتماعي للمزيد! 🎉
+</div>
+
+<!-- Navbar -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🛒</div>
+    <div class="nav-logo-text">سوق زمان الخير<br><small style="font-size:0.7em;font-weight:400;color:rgba(255,215,0,0.8)">المركزي — الكويت</small></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#why">لماذا نحن؟</a></li>
+    <li><a href="#categories">أقسامنا</a></li>
+    <li><a href="#offers">العروض</a></li>
+    <li><a href="#branches">الفروع</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      🇰🇼 أكبر سوق مركزي في الكويت
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">سوق زمان الخير</span>
+      <span class="line2">المركزي</span>
+      <span class="line3">الكويت</span>
+    </h1>
+    <p class="hero-sub">
+      كل ما تحتاجه تحت سقف واحد — من الملابس والخضار والمكسرات إلى الحلويات والمشروبات والألعاب<br>
+      <strong style="color:var(--red)">أعلى جودة · أقل الأسعار · على مستوى الكويت</strong>
+    </p>
+    <div class="hero-ctas">
+      <a href="#branches" class="btn-primary">🗺️ زيارة الفروع</a>
+      <a href="#offers" class="btn-secondary">🏷️ أحدث العروض</a>
+    </div>
+  </div>
+  <div class="scroll-hint" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">
+    <span>اكتشف المزيد</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- Offers Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><span class="star">★</span> تنزيلات مستمرة على جميع الأقسام <span class="star">★</span></div>
+    <div class="ticker-item"><span class="star">⚡</span> أسعار لا تُقاوم يومياً <span class="star">⚡</span></div>
+    <div class="ticker-item"><span class="star">🎁</span> عروض أسبوعية حصرية <span class="star">🎁</span></div>
+    <div class="ticker-item"><span class="star">🔥</span> جودة عالية وأسعار الجملة <span class="star">🔥</span></div>
+    <div class="ticker-item"><span class="star">🛒</span> أكثر من ١٠٠٠ منتج متوفر <span class="star">🛒</span></div>
+    <div class="ticker-item"><span class="star">★</span> تنزيلات مستمرة على جميع الأقسام <span class="star">★</span></div>
+    <div class="ticker-item"><span class="star">⚡</span> أسعار لا تُقاوم يومياً <span class="star">⚡</span></div>
+    <div class="ticker-item"><span class="star">🎁</span> عروض أسبوعية حصرية <span class="star">🎁</span></div>
+    <div class="ticker-item"><span class="star">🔥</span> جودة عالية وأسعار الجملة <span class="star">🔥</span></div>
+    <div class="ticker-item"><span class="star">🛒</span> أكثر من ١٠٠٠ منتج متوفر <span class="star">🛒</span></div>
+  </div>
+</div>
+
+<!-- Stats Strip -->
+<div class="stats-strip">
+  <div class="stat-item reveal">
+    <span class="stat-number">+1000</span>
+    <div class="stat-label">منتج متنوع</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-number">2</span>
+    <div class="stat-label">فرع مركزي</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-number">٪100</span>
+    <div class="stat-label">رضا العملاء</div>
+  </div>
+  <div class="stat-item reveal">
+    <span class="stat-number">يومي</span>
+    <div class="stat-label">عروض وتنزيلات</div>
+  </div>
+</div>
+
+<!-- Why Us -->
+<section id="why">
+  <div class="section-header reveal">
+    <div class="section-tag">لماذا نحن</div>
+    <h2 class="section-title">لأننا <span>الأفضل</span> في الكويت</h2>
+    <div class="divider"></div>
+    <p class="section-desc">نحرص دائماً على تقديم أعلى جودة بأقل الأسعار، مع تجربة تسوق لا مثيل لها</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-icon">💎</span>
+      <div class="feature-title">أعلى جودة</div>
+      <p class="feature-text">نختار منتجاتنا بعناية فائقة لنضمن لك الجودة الحقيقية في كل ما تشتريه</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">💰</span>
+      <div class="feature-title">أقل الأسعار</div>
+      <p class="feature-text">نفاخر بأن أسعارنا هي الأنسب على مستوى الكويت — نحن نهتم بجيبك!</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">🏷️</span>
+      <div class="feature-title">تنزيلات مستمرة</div>
+      <p class="feature-text">عروض وتخفيضات لا تتوقف طوال العام — كل يوم فرصة جديدة للتوفير</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">🌟</span>
+      <div class="feature-title">تشكيلة لا تنتهي</div>
+      <p class="feature-text">من الملابس للخضار والفواكه، من المكسرات للحلويات، ومن الألعاب للمشروبات</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">📍</span>
+      <div class="feature-title">موقعان مركزيان</div>
+      <p class="feature-text">فرعان استراتيجيان في الكويت لتكون دائماً قريباً من سوق زمان الخير</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-icon">😊</span>
+      <div class="feature-title">خدمة استثنائية</div>
+      <p class="feature-text">فريقنا دائماً بخدمتكم لمساعدتكم على إيجاد كل ما تحتاجون بكل سهولة ويسر</p>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section id="categories">
+  <div class="section-header reveal">
+    <div class="section-tag">أقسامنا</div>
+    <h2 class="section-title">كل شيء <span>في مكان واحد</span></h2>
+    <div class="divider"></div>
+    <p class="section-desc">أكثر من ما تتوقع — مئات المنتجات في كل فئة</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal"><span class="cat-icon">👕</span><div class="cat-name">ملابس</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🥦</span><div class="cat-name">خضار وفواكه</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🥜</span><div class="cat-name">مكسرات</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🍬</span><div class="cat-name">حلويات</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🧃</span><div class="cat-name">مشروبات وجيلي كولا</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🧸</span><div class="cat-name">ألعاب الأطفال</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🧴</span><div class="cat-name">منتجات التجميل</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🏠</span><div class="cat-name">مستلزمات المنزل</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🍪</span><div class="cat-name">مواد غذائية</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">🧹</span><div class="cat-name">منظفات ونظافة</div></div>
+    <div class="cat-card reveal"><span class="cat-icon">📦</span><div class="cat-name">وأكثر بكثير</div></div>
+  </div>
+</section>
+
+<!-- Offers -->
+<section id="offers">
+  <div class="section-header reveal">
+    <div class="section-tag">العروض</div>
+    <h2 class="section-title">تنزيلات <span>مستمرة</span></h2>
+    <div class="divider"></div>
+    <p class="section-desc">نجدد عروضنا باستمرار لنوفر لك أفضل الأسعار في السوق</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card reveal">
+      <span class="offer-icon">🥦</span>
+      <div class="offer-title">خضار وفواكه طازجة</div>
+      <p class="offer-text">طزاجة يومية مضمونة — اختيارنا يجيء مباشرة من أفضل المصادر بأسعار الجملة</p>
+      <div class="offer-badge">أسعار لا تُقاوم</div>
+    </div>
+    <div class="offer-card reveal">
+      <span class="offer-icon">👔</span>
+      <div class="offer-title">ملابس لكل أفراد الأسرة</div>
+      <p class="offer-text">تشكيلة واسعة من الملابس للرجال والنساء والأطفال — موضة وجودة بأسعار تنافسية</p>
+      <div class="offer-badge">توفير حقيقي</div>
+    </div>
+    <div class="offer-card reveal">
+      <span class="offer-icon">🍬</span>
+      <div class="offer-title">حلويات ومكسرات فاخرة</div>
+      <p class="offer-text">تشكيلة من أجود الحلويات والمكسرات المختارة — مثالية للضيافة والهدايا</p>
+      <div class="offer-badge">جودة مضمونة</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;" class="reveal">
+    <p style="color:rgba(255,255,255,0.8);font-size:1.05rem;font-weight:600;margin-bottom:16px;">
+      🎉 تابعنا لتكون أول من يعرف بالعروض الحصرية وأحدث التنزيلات!
+    </p>
+  </div>
+</section>
+
+<!-- Branches -->
+<section id="branches">
+  <div class="section-header reveal">
+    <div class="section-tag">الفروع</div>
+    <h2 class="section-title">فروعنا في <span>الكويت</span></h2>
+    <div class="divider"></div>
+    <p class="section-desc">فرعان مركزيان في خدمتكم — تعرّف على الأقرب إليك</p>
+  </div>
+  <div class="branches-wrapper">
+
+    <!-- Branch 1 -->
+    <div class="branch-card reveal">
+      <div class="branch-header">
+        <div class="branch-number">1</div>
+        <span class="branch-name">الفرع الأول</span>
+        <span class="branch-subtitle">سوق زمان الخير المركزي</span>
+      </div>
+      <div class="branch-body">
+        <div class="branch-info">
+          <div class="branch-info-item">
+            <div class="branch-info-icon">📍</div>
+            الكويت — الموقع الأول
+          </div>
+          <div class="branch-info-item">
+            <div class="branch-info-icon">🕐</div>
+            مفتوح يومياً على مدار الساعة
+          </div>
+          <div class="branch-info-item">
+            <div class="branch-info-icon">🛒</div>
+            جميع الأقسام متوفرة
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/BShWM4PH7dyms4WDA" target="_blank" class="branch-map-btn">
+          📍 الموقع على الخريطة
+        </a>
+      </div>
+    </div>
+
+    <!-- Branch 2 -->
+    <div class="branch-card reveal">
+      <div class="branch-header">
+        <div class="branch-number">2</div>
+        <span class="branch-name">الفرع الثاني</span>
+        <span class="branch-subtitle">سوق زمان الخير المركزي</span>
+      </div>
+      <div class="branch-body">
+        <div class="branch-info">
+          <div class="branch-info-item">
+            <div class="branch-info-icon">📍</div>
+            الكويت — الموقع الثاني
+          </div>
+          <div class="branch-info-item">
+            <div class="branch-info-icon">🕐</div>
+            مفتوح يومياً على مدار الساعة
+          </div>
+          <div class="branch-info-item">
+            <div class="branch-info-icon">🛒</div>
+            جميع الأقسام متوفرة
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/TX9ah1xC6AbJsi5E6" target="_blank" class="branch-map-btn">
+          📍 الموقع على الخريطة
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">🛒 سوق زمان الخير المركزي</span>
+      <p>وجهتكم التسوقية الأولى في الكويت — نجمع لكم كل ما تحتاجونه من منتجات متنوعة عالية الجودة بأقل الأسعار على مستوى الكويت.</p>
+      <br>
+      <p style="color:rgba(255,215,0,0.7);font-weight:700;">أعلى جودة · أقل الأسعار · تنزيلات مستمرة 🇰🇼</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#why">▶ لماذا نحن؟</a></li>
+        <li><a href="#categories">▶ أقسامنا</a></li>
+        <li><a href="#offers">▶ العروض والتنزيلات</a></li>
+        <li><a href="#branches">▶ الفروع</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>الفروع</h4>
+      <ul>
+        <li><a href="https://maps.app.goo.gl/BShWM4PH7dyms4WDA" target="_blank">📍 الفرع الأول</a></li>
+        <li><a href="https://maps.app.goo.gl/TX9ah1xC6AbJsi5E6" target="_blank">📍 الفرع الثاني</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ٢٠٢٥ سوق زمان الخير المركزي — جميع الحقوق محفوظة</p>
+    <div class="footer-flags">🇰🇼</div>
+  </div>
+</footer>
+
+<!-- Floating CTA -->
+<div class="floating-cta">
+  <a href="https://maps.app.goo.gl/BShWM4PH7dyms4WDA" target="_blank" class="float-btn float-btn-red" title="الفرع الأول">📍</a>
+  <a href="https://maps.app.goo.gl/TX9ah1xC6AbJsi5E6" target="_blank" class="float-btn float-btn-yellow" title="الفرع الثاني">🗺️</a>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.boxShadow = '0 4px 40px rgba(224,0,26,0.7)';
+    } else {
+      nav.style.boxShadow = '0 4px 30px rgba(224,0,26,0.5)';
+    }
+  });
+
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('.stat-number').forEach(el => {
+      const text = el.textContent;
+      if (text.includes('+')) {
+        let count = 0;
+        const target = 1000;
+        const step = Math.ceil(target / 60);
+        const timer = setInterval(() => {
+          count = Math.min(count + step, target);
+          el.textContent = '+' + count.toLocaleString('ar');
+          if (count >= target) clearInterval(timer);
+        }, 30);
+      }
+    });
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) { animateCounters(); statsObserver.disconnect(); }
+  }, { threshold: 0.3 });
+  statsObserver.observe(document.querySelector('.stats-strip'));
+</script>
+</body>
+</html>
